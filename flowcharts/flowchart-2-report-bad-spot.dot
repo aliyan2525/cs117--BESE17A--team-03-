@@ -1,0 +1,21 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.32, pad=0.05];
+  node  [fontname="Helvetica", fontsize=13, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.08,0.04"];
+  edge  [fontname="Helvetica", fontsize=12, color="black", arrowsize=0.7, penwidth=1.0];
+
+  start  [shape=oval, label="Start"];
+  inp    [shape=parallelogram, label="Select location\nand issue type"];
+  d1     [shape=diamond, label="Report here in\nlast 24 hours?", margin="0,0", width=2.1, height=1.1];
+  inc    [shape=box, label="Add one to\nexisting count"];
+  note1  [shape=parallelogram, label="Show \"Already\nlogged\""];
+  newr   [shape=box, label="Create new\nreport (Open)"];
+  notify [shape=parallelogram, label="Notify\nIT staff"];
+  end    [shape=oval, label="End"];
+
+  start -> inp -> d1;
+  d1 -> inc   [label=" Yes"];
+  inc -> note1 -> end;
+  d1 -> newr  [label=" No"];
+  newr -> notify -> end;
+  {rank=same; inc; newr;}
+}

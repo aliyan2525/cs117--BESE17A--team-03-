@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.32, pad=0.05];
+  node  [fontname="Helvetica", fontsize=13, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.08,0.04"];
+  edge  [fontname="Helvetica", fontsize=12, color="black", arrowsize=0.7, penwidth=1.0];
+
+  start  [shape=oval, label="Start"];
+  sel    [shape=parallelogram, label="Select building\nand room"];
+  d1     [shape=diamond, label="Tests in\nlast 30 days?", margin="0,0", width=1.9, height=1.0];
+  show   [shape=parallelogram, label="Show median\nspeed"];
+  nodata [shape=parallelogram, label="Show \"No\ndata\""];
+  d2     [shape=diamond, label="Student runs\na test?", margin="0,0", width=1.7, height=0.9];
+  run    [shape=box, label="Run test and\nsubmit result"];
+  end    [shape=oval, label="End"];
+
+  start -> sel -> d1;
+  d1 -> show   [label=" Yes"];
+  d1 -> nodata [label=" No"];
+  show -> end;
+  nodata -> d2;
+  d2 -> run [label=" Yes"];
+  d2 -> end [label=" No"];
+  run -> end;
+}
