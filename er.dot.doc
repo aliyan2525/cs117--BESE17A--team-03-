@@ -1,0 +1,39 @@
+digraph ER {
+  graph [rankdir=LR, fontname="Helvetica", pad=0.2, nodesep=0.6, ranksep=1.2, label="Figure: ER diagram, SpotCheck NUST (PK = primary key, FK = foreign key)", labelloc=b, fontsize=14];
+  node  [shape=plain, fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=11, arrowhead=crow, arrowtail=none, dir=both, color="black"];
+
+  Room [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1F3A5F"><font color="white"><b>Room</b></font></td></tr>
+    <tr><td align="left"><u>PK</u>  room_id (text)</td></tr>
+    <tr><td align="left">      building (text)</td></tr>
+    <tr><td align="left">      room_number (integer)</td></tr>
+    <tr><td align="left">      floor (integer)</td></tr>
+  </table>>];
+
+  SpeedTest [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1F3A5F"><font color="white"><b>SpeedTest</b></font></td></tr>
+    <tr><td align="left"><u>PK</u>  test_id (text)</td></tr>
+    <tr><td align="left"><i>FK</i>  room_id (text)</td></tr>
+    <tr><td align="left">      submitter_id (text)</td></tr>
+    <tr><td align="left">      download_mbps (decimal)</td></tr>
+    <tr><td align="left">      upload_mbps (decimal)</td></tr>
+    <tr><td align="left">      latency_ms (integer)</td></tr>
+    <tr><td align="left">      tested_at (datetime)</td></tr>
+  </table>>];
+
+  FaultReport [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1F3A5F"><font color="white"><b>FaultReport</b></font></td></tr>
+    <tr><td align="left"><u>PK</u>  report_id (text)</td></tr>
+    <tr><td align="left"><i>FK</i>  room_id (text)</td></tr>
+    <tr><td align="left">      submitter_id (text)</td></tr>
+    <tr><td align="left">      issue_type (text)</td></tr>
+    <tr><td align="left">      report_count (integer)</td></tr>
+    <tr><td align="left">      status (text)</td></tr>
+    <tr><td align="left">      first_reported_at (datetime)</td></tr>
+    <tr><td align="left">      last_reported_at (datetime)</td></tr>
+  </table>>];
+
+  Room -> SpeedTest [label=" 1 : many"];
+  Room -> FaultReport [label=" 1 : many"];
+}
