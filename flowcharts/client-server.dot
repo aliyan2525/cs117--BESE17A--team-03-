@@ -1,0 +1,31 @@
+digraph CS {
+  graph [rankdir=TB, fontname="Helvetica", pad=0.2, nodesep=0.45, ranksep=0.55, newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="black", fontname="Helvetica", fontsize=16, margin="0.12,0.06"];
+  edge  [fontname="Helvetica", fontsize=13, color="black"];
+
+  subgraph cluster_client {
+    label="CLIENT: student phone"; style=dashed; fontname="Helvetica"; fontsize=16;
+    ui   [label="Screens\n(room reliability, run test,\nreport fault)\nstores anonymous ID"];
+    test [label="Speed-test module\n(download, upload, latency)"];
+  }
+
+  subgraph cluster_server {
+    label="SERVER: campus web backend"; style=dashed; fontname="Helvetica"; fontsize=16;
+    api [label="API layer\n(validates input, 30-day window,\n24-hour merge)"];
+    db  [label="Database\nRoom, SpeedTest, FaultReport", shape=cylinder];
+    med [label="Median calculation\n(raw tests deleted after 90 days)"];
+  }
+
+  it [label="CLIENT: IT staff mode\n(same app, staff mode)"];
+
+  {rank=same; ui; api;}
+  {rank=same; test; db;}
+
+  ui -> test [dir=both, label="run test"];
+  test -> api [label="SEND: test results"];
+  ui -> api [dir=both, label="REQUEST: median, submit test or fault\nRESPONSE: median, confirmation"];
+  api -> db [dir=both, label="read / write"];
+  db -> med [label="raw tests"];
+  med -> db [style=dashed, label="medians kept"];
+  it -> api [dir=both, label="REQUEST: reports,\ntrends per room"];
+}
